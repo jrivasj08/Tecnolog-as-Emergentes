@@ -593,6 +593,7 @@ Componente -> Función
 * Tira LED direccionable de 10 luces Simulación visual de vibraciones
 * Módulos MOSFET IRF520N Pruebas de control de actuadores
 * Motores vibradores Considerados inicialmente, pero no integrados
+<img width="4284" height="5712" alt="IMG_7049" src="https://github.com/user-attachments/assets/6e39a758-9dcb-4afc-8195-31c9b1e15ddf" />
 
 
 ## Etapa 1. Pantalla y medición de frecuencia cardíaca
@@ -604,6 +605,11 @@ ensor MAX30102 para medir frecuencia cardíaca y saturación de oxígeno. Se log
 Por este motivo, se reemplazó el MAX30102 por un PulseSensor analógico, conectado al GPIO 34 del ESP32.
 Con el nuevo sensor se consiguieron lecturas de frecuencia cardíaca cercanas a 64–65 BPM durante las pruebas iniciales.
 
+<img width="4284" height="5712" alt="IMG_6932" src="https://github.com/user-attachments/assets/e6a223a6-4703-4de9-88c5-98537b7c05ec" />
+
+<img width="4284" height="5712" alt="IMG_6926" src="https://github.com/user-attachments/assets/35a01148-cf09-4b22-b4ec-5d4a24cc927d" />
+
+
 ## Etapa 2. Incorporación del GPS
 Se integró un módulo GPS para identificar la ubicación geográfica del dispositivo.
 Además, se desarrolló un sistema de reconocimiento de comunas de la Región Metropolitana mediante polígonos geográficos almacenados en el ESP32.
@@ -613,6 +619,8 @@ Esto permitió mostrar la comuna directamente en la pantalla, sin necesidad de c
 Se incorporaron al diseño dos sensores adicionales:
 DS18B20: destinado a medir temperatura mediante el protocolo OneWire.
 FSR: utilizado inicialmente para evaluar niveles de presión y posteriormente para identificar pulsaciones.
+<img width="4284" height="5712" alt="IMG_6932" src="https://github.com/user-attachments/assets/87136f96-e3cc-49c9-86fc-8be9f15c95e6" />
+
 El FSR se conectó al GPIO 35 mediante un divisor de voltaje.
 Se decidió utilizarlo como un sensor de interacción, de modo que cada presión represente una acción del usuario, independientemente de su intensidad.
 La medición de temperatura y la calibración del FSR aún requieren validación experimental completa.
