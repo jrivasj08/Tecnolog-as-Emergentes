@@ -578,24 +578,24 @@ ambos
 PAGINA DE RESUMEN/ HISTORIAL, con los datos mas relevantes wuwe tienen cierta conexión para asi enviar alertas al COSAM 
 
 
-#Desarrollo prototipo electrónico
+# Desarrollo prototipo electrónico
 La propuesta inicial contemplaba la medición de variables fisiológicas y la activación de motores vibradores como mecanismo de retroalimentación. Durante el desarrollo, los motores fueron reemplazados temporalmente por luces LED para simular distintos patrones de vibración.
 Posteriormente, se incorporó una actividad interactiva en la que el usuario debe reproducir un patrón rítmico presentado en pantalla mediante pulsaciones sobre un sensor de fuerza.
 
 Componente -> Función
-ESP32 Controlador principal
-Pantalla TFT ST7789 de 2 pulgadas Visualización de información y patrones
-PulseSensor Medición de frecuencia cardíaca (BPM)
-MAX30102 Sensor inicial de pulso y oxígeno, posteriormente reemplazado
-DS18B20 Medición de temperatura
-Sensor FSR Detección de pulsaciones o presión
-GPS NEO-6M Obtención de ubicación geográfica
-Tira LED direccionable de 10 luces Simulación visual de vibraciones
-Módulos MOSFET IRF520N Pruebas de control de actuadores
-Motores vibradores Considerados inicialmente, pero no integrados
+* ESP32 Controlador principal
+* Pantalla TFT ST7789 de 2 pulgadas Visualización de información y patrones
+* PulseSensor Medición de frecuencia cardíaca (BPM)
+* MAX30102 Sensor inicial de pulso y oxígeno, posteriormente reemplazado
+* DS18B20 Medición de temperatura
+* Sensor FSR Detección de pulsaciones o presión
+* GPS NEO-6M Obtención de ubicación geográfica
+* Tira LED direccionable de 10 luces Simulación visual de vibraciones
+* Módulos MOSFET IRF520N Pruebas de control de actuadores
+* Motores vibradores Considerados inicialmente, pero no integrados
 
 
-##Etapa 1. Pantalla y medición de frecuencia cardíaca
+## Etapa 1. Pantalla y medición de frecuencia cardíaca
 Se realizó la conexión de una pantalla TFT ST7789 con el ESP32, permitiendo visualizar información del sistema.
 Inicialmente se utilizó el sensor MAX30102 para medir frecuencia cardíaca y saturación de oxígeno. Se lograron obtener lecturas, pero posteriormente aparecieron problemas de comunicación mediante I²C.
 Por este motivo, se reemplazó el MAX30102 por un PulseSensor analógico, conectado al GPIO 34 del ESP32.
@@ -604,12 +604,12 @@ ensor MAX30102 para medir frecuencia cardíaca y saturación de oxígeno. Se log
 Por este motivo, se reemplazó el MAX30102 por un PulseSensor analógico, conectado al GPIO 34 del ESP32.
 Con el nuevo sensor se consiguieron lecturas de frecuencia cardíaca cercanas a 64–65 BPM durante las pruebas iniciales.
 
-##Etapa 2. Incorporación del GPS
+## Etapa 2. Incorporación del GPS
 Se integró un módulo GPS para identificar la ubicación geográfica del dispositivo.
 Además, se desarrolló un sistema de reconocimiento de comunas de la Región Metropolitana mediante polígonos geográficos almacenados en el ESP32.
 Esto permitió mostrar la comuna directamente en la pantalla, sin necesidad de conexión a internet.
 
-##Etapa 3. Incorporación de temperatura y fuerza
+## Etapa 3. Incorporación de temperatura y fuerza
 Se incorporaron al diseño dos sensores adicionales:
 DS18B20: destinado a medir temperatura mediante el protocolo OneWire.
 FSR: utilizado inicialmente para evaluar niveles de presión y posteriormente para identificar pulsaciones.
@@ -618,13 +618,13 @@ Se decidió utilizarlo como un sensor de interacción, de modo que cada presión
 La medición de temperatura y la calibración del FSR aún requieren validación experimental completa.
 
 
-##Etapa 4. Evaluación de motores vibradores
+## Etapa 4. Evaluación de motores vibradores
 Se realizaron pruebas con módulos MOSFET IRF520N para controlar motores vibradores.
 Se comprobó que el ESP32 podía activar las señales de control y encender un LED de prueba utilizando el MOSFET.
 Sin embargo, se identificaron limitaciones asociadas a la compatibilidad del IRF520N con señales de 3,3 V y a la necesidad de proteger el circuito frente a los picos de tensión producidos por los motores.
 Por ello, se decidió no conectar los motores vibradores y utilizar una alternativa visual.
 
-##Etapa 5. Integración de tira LED direccionable
+## Etapa 5. Integración de tira LED direccionable
 Se incorporó una tira LED direccionable de 10 luces, con conexiones de alimentación de 5 V, DIN y GND.
 Se propuso dividirla en dos secciones:
 LED 1 al 5: representación del primer motor virtual.
@@ -632,7 +632,7 @@ LED 6 al 10: representación del segundo motor virtual.
 Mediante diferentes secuencias de encendido, apagado y alternancia, la tira permite representar visualmente patrones de vibración.
 Se consiguió encender la tira, aunque todavía se requiere validar completamente el control individual y la sincronización de los diez LED.
 
-##Etapa 6. Desarrollo de un juego interactivo de ritmo
+## Etapa 6. Desarrollo de un juego interactivo de ritmo
 Se diseñó una actividad en la que la pantalla TFT presenta una secuencia de ocho tiempos.
 El funcionamiento propuesto consiste en tres fases:
 Demostración: el dispositivo presenta visualmente una secuencia rítmica.
@@ -652,5 +652,5 @@ Se emplearon bibliotecas especializadas para facilitar la comunicación con los 
 Para la identificación geográfica se generó un archivo comunas_rm.h, que contiene información simplificada de los límites comunales de la Región Metropolitana.
 También se implementaron funciones basadas en millis() para ejecutar varias actividades sin recurrir a pausas prolongadas que interrumpan la lectura de los sensores.
 
-##Problemas y decisiones aplicadas
+## Problemas y decisiones aplicadas en prototipo electrónico 
 Durante el desarrollo del prototipo se presentaron diversos desafíos técnicos relacionados con la conexión, integración y funcionamiento de los componentes electrónicos. Inicialmente, el sensor MAX30102 presentó problemas de comunicación y lecturas inestables, por lo que se decidió reemplazarlo por un PulseSensor analógico, logrando obtener mediciones de frecuencia cardíaca. Asimismo, surgieron dificultades para integrar el GPS y determinar la ubicación del usuario, las cuales se abordaron mediante la implementación de un sistema de reconocimiento de comunas sin conexión a internet. Por otra parte, se identificaron limitaciones técnicas y de seguridad en el uso de motores vibradores con módulos MOSFET IRF520N, por lo que se optó por sustituir temporalmente las vibraciones por patrones luminosos mediante una tira LED direccionable. Durante la integración de los sensores también se observaron lecturas anómalas de BPM y dificultades en la respuesta del sensor de fuerza, lo que motivó ajustes en el código, la frecuencia de actualización de la pantalla y el procesamiento de señales. Si bien estas modificaciones permitieron avanzar en el desarrollo del sistema, algunas requieren validación experimental para confirmar su funcionamiento. En conjunto, estos desafíos impulsaron un proceso de prueba, diagnóstico y mejora continua, permitiendo adaptar el diseño original y avanzar hacia un prototipo más integrado y funcional.
