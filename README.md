@@ -664,13 +664,13 @@ También se implementaron funciones basadas en millis() para ejecutar varias act
 Durante el desarrollo del prototipo se presentaron diversos desafíos técnicos relacionados con la conexión, integración y funcionamiento de los componentes electrónicos. Inicialmente, el sensor MAX30102 presentó problemas de comunicación y lecturas inestables, por lo que se decidió reemplazarlo por un PulseSensor analógico, logrando obtener mediciones de frecuencia cardíaca. Asimismo, surgieron dificultades para integrar el GPS y determinar la ubicación del usuario, las cuales se abordaron mediante la implementación de un sistema de reconocimiento de comunas sin conexión a internet. Por otra parte, se identificaron limitaciones técnicas y de seguridad en el uso de motores vibradores con módulos MOSFET IRF520N, por lo que se optó por sustituir temporalmente las vibraciones por patrones luminosos mediante una tira LED direccionable. Durante la integración de los sensores también se observaron lecturas anómalas de BPM y dificultades en la respuesta del sensor de fuerza, lo que motivó ajustes en el código, la frecuencia de actualización de la pantalla y el procesamiento de señales. Si bien estas modificaciones permitieron avanzar en el desarrollo del sistema, algunas requieren validación experimental para confirmar su funcionamiento. En conjunto, estos desafíos impulsaron un proceso de prueba, diagnóstico y mejora continua, permitiendo adaptar el diseño original y avanzar hacia un prototipo más integrado y funcional.
 
 
-*Electrónica y Hardware
+# Electrónica y Hardware
 
-🌸 1. Arquitectura electrónica
+##% 1. Arquitectura electrónica
 
 La arquitectura utiliza dos unidades de procesamiento independientes que se comunican mediante ESP-NOW.
 
-💗 Pulsera inteligente
+Pulsera inteligente
 
 * ESP32 Dev Module.
 * Sensor óptico de frecuencia cardíaca MAX30102.
@@ -678,7 +678,7 @@ La arquitectura utiliza dos unidades de procesamiento independientes que se comu
 * Tres micromotores vibradores.
 * Comunicación inalámbrica ESP-NOW.
 
-☁️ Amigo interactivo
+Amigo interactivo
 
 * ESP32 Dev Module.
 * Pantalla TFT ST7789 de 2 pulgadas.
@@ -686,7 +686,7 @@ La arquitectura utiliza dos unidades de procesamiento independientes que se comu
 * Interfaz gráfica personalizada.
 * Comunicación ESP-NOW y servidor Wi-Fi local.
 
-📱 Interfaz del usuario
+Interfaz del usuario
 
 El celular se conecta al punto de acceso Wi-Fi creado por el Amigo para configurar recordatorios, personalizar el personaje y visualizar mediciones fisiológicas.
 
@@ -694,7 +694,7 @@ La arquitectura permite operar localmente sin depender de una conexión a intern
 
 ⸻
 
-🧠 2. Microcontroladores
+### 2. Microcontroladores
 
 El sistema utiliza dos placas ESP32, programadas de manera independiente mediante Arduino IDE y lenguaje C++.
 
@@ -715,9 +715,9 @@ Cada ESP32 cumple funciones diferentes para distribuir el procesamiento y manten
 
 ⸻
 
-💕 3. Electrónica de la pulsera
+### 3. Electrónica de la pulsera
 
-❤️ Sensor MAX30102 — Frecuencia cardíaca
+ Sensor MAX30102 — Frecuencia cardíaca
 
 Sensor óptico basado en fotopletismografía (PPG).
 
@@ -733,7 +733,7 @@ Función en PULSO: registrar la frecuencia cardíaca del usuario y transmitir la
 
 Aunque el MAX30102 admite aplicaciones de oximetría, el firmware actual no calcula SpO₂.
 
-🌷 Sensor EDA/GSR — Actividad electrodérmica
+Sensor EDA/GSR — Actividad electrodérmica
 
 Sensor que registra variaciones eléctricas de la piel relacionadas con la respuesta electrodérmica.
 
@@ -749,7 +749,7 @@ Función en PULSO: registrar variaciones de actividad electrodérmica para su vi
 
 Actualmente se utilizan lecturas brutas, sin conversión calibrada a microsiemens.
 
-💓 Sistema de estimulación háptica
+Sistema de estimulación háptica
 
 La pulsera incorpora tres micromotores vibradores para proporcionar estímulos táctiles durante recordatorios y ejercicios de respiración.
 
@@ -764,7 +764,7 @@ Comunicación de activación	ESP-NOW
 
 Los motores requieren una etapa de potencia mediante transistores o MOSFET y una alimentación compatible con su voltaje nominal.
 
-🔌 Conexiones de la pulsera
+Conexiones de la pulsera
 
 Componente	Pin ESP32	Función
 MAX30102 SDA	GPIO21	Datos I²C
@@ -776,9 +776,9 @@ Motor vibrador 3	GPIO26	Control PWM
 
 ⸻
 
-☁️ 4. Electrónica del Amigo
+### 4. Electrónica del Amigo
 
-🖥️ Pantalla TFT ST7789
+Pantalla TFT ST7789
 
 La interfaz visual del Amigo utiliza una pantalla TFT a color, que permite presentar el personaje, recordatorios y ejercicios interactivos.
 
@@ -792,8 +792,7 @@ Características técnicas:
 * Biblioteca Adafruit_ST7789.
 
 La pantalla permite visualizar imágenes kawaii, colores personalizados, accesorios, iconos de recordatorios y una barra de respiración dinámica.
-
-🎀 Conexiones de la pantalla
+Conexiones de la pantalla
 
 Señal	GPIO ESP32
 MOSI	23
@@ -803,7 +802,7 @@ DC	17
 RST	4
 BL	16
 
-🌼 Botones de interacción
+Botones de interacción
 
 El Amigo incorpora tres pulsadores físicos configurados mediante INPUT_PULLUP.
 
@@ -818,11 +817,11 @@ Durante el ejercicio, una pulsación breve permite pausar o reanudar las vibraci
 
 ⸻
 
-🫧 5. Sistema SOS y respiración guiada
+### 5. Sistema SOS y respiración guiada
 
 El sistema incorpora un modo interactivo de acompañamiento que combina retroalimentación visual y estimulación háptica.
 
-🌬️ Secuencia respiratoria
+Secuencia respiratoria
 
 Etapa	Duración	Acción
 Inhalación	4 segundos	La barra aumenta progresivamente
@@ -833,7 +832,7 @@ El ciclo tiene una duración total de 12 segundos.
 
 La nube acompaña visualmente el ejercicio mediante su animación, mientras la barra permite identificar el progreso de cada etapa.
 
-💗 Patrón de vibración SOS
+Patrón de vibración SOS
 
 Durante el modo SOS, la pulsera reproduce un patrón de doble latido repetido cada segundo:
 
@@ -852,7 +851,7 @@ El sistema permite pausar, reanudar y finalizar el ejercicio mediante los botone
 
 ⸻
 
-💧 6. Recordatorios hápticos
+### 6. Recordatorios hápticos
 
 PULSO incorpora cuatro categorías de recordatorios:
 
@@ -875,7 +874,7 @@ El patrón de aviso utiliza dos pulsos de 320 ms, separados por 180 ms, mediante
 
 ⸻
 
-📡 7. Protocolos de comunicación
+### 7. Protocolos de comunicación
 
 Protocolo	Aplicación
 I²C	Comunicación entre ESP32 y MAX30102
@@ -892,7 +891,7 @@ Los datos transmitidos incluyen las lecturas fisiológicas, mientras que los com
 
 ⸻
 
-8. Alimentación electrónica
+### 8. Alimentación electrónica
 
 El prototipo contempla alimentación mediante USB o una fuente portátil compatible con las placas ESP32.
 
@@ -909,7 +908,7 @@ La autonomía energética, corriente máxima y consumo total deberán determinar
 
 ⸻
 
-🛠️ 9. Componentes electrónicos principales
+### 9. Componentes electrónicos principales
 
 Componente	Cantidad
 ESP32 Dev Module	2
@@ -926,7 +925,7 @@ Estado del prototipo: los módulos de procesamiento, sensores, visualización y 
 
 ⸻
 
-🌷 10. Alcances y limitaciones
+### 10. Alcances y limitaciones
 
 PULSO es un prototipo tecnológico orientado al acompañamiento y bienestar personal.
 
@@ -938,8 +937,3 @@ Tampoco están integrados actualmente los módulos GPS, RTC externo o sensor de 
 
 ⸻
 
-💗 Tecnología con propósito
-
-PULSO combina electrónica, sensores y diseño centrado en las personas para transformar señales fisiológicas e interacciones cotidianas en una experiencia accesible, cercana y personalizable.
-
-Un pequeño compañero, una gran forma de acompañar. ☁️💕
