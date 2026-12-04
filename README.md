@@ -937,3 +937,95 @@ Tampoco están integrados actualmente los módulos GPS, RTC externo o sensor de 
 
 ⸻
 
+## interfaz institucional
+Resumen técnico de iteraciones — Plataforma web COSAM
+Punto de partida: Se desarrolló a partir de un mockup funcional previamente diseñado, evaluado y corregido, que definía la arquitectura de información, identidad visual y navegación.
+
+- Versión 1 — Implementación inicial: Desarrollo de la interfaz de inicio mediante HTML5 y CSS3, integrando un fondo animado en formato MP4, identidad visual y redireccionamiento al acceso médico.
+
+- Versión 2 — Estructura y navegación: Incorporación de múltiples pantallas mediante HTML, conectadas con enlaces y funcionalidades básicas en JavaScript. Publicación y despliegue mediante GitHub Pages.
+
+- Versión 3 — Optimización visual y funcional: Aplicación de la tipografía Fira Sans, ajustes de estilos CSS, diseño responsive e incorporación de formularios, filtros, calendarios, gráficas y pestañas interactivas.
+
+- Versión 4 — Integración de datos: Reestructuración de la información mediante objetos y funciones de JavaScript para centralizar los registros ficticios de pacientes, evitar inconsistencias entre vistas y asociar eventos a fechas específicas.
+
+- Versión 5 — Corrección y validación: Implementación de calendarios dinámicos individualizados, generación de registros simulados por paciente, vinculación de gráficas con los datos diarios y revisión de navegación, botones y filtros mediante pruebas locales en navegador.
+
+Resultado: Prototipo web interactivo desarrollado con HTML5, CSS3 y JavaScript, utilizando GitHub Pages para su publicación. El proceso iterativo permitió mejorar la fidelidad al mockup, la consistencia de los datos, la experiencia de usuario (UX) y el funcionamiento de las interfaces.
+
+Alcance técnico: prototipo frontend con datos simulados, sin backend clínico ni autenticación real.
+-----------------------------------
+Detalles técnicos del desarrollo web COSAM
+1. Tecnologías utilizadas
+- HTML5: estructura y organización de las interfaces.
+- CSS3: diseño visual, distribución espacial, colores y componentes.
+- JavaScript (Vanilla JS): programación de interacciones, navegación y procesamiento de datos.
+- Fira Sans: tipografía utilizada en toda la plataforma.
+- GitHub: repositorio para almacenamiento y control de versiones del código.
+- GitHub Pages: publicación y alojamiento del prototipo web.
+- Diseño responsive: adaptación de las interfaces a computadores y dispositivos móviles.
+2. Arquitectura y navegación
+- Desarrollo de 11 vistas HTML interconectadas.
+- Implementación de menú lateral de navegación.
+- Programación de botones y enlaces entre pantallas.
+- Navegación entre panel general, pacientes, alertas y lista de espera.
+- Desarrollo de fichas individuales con identificadores de pacientes.
+- Implementación de pestañas dinámicas: Resumen, Evolución y Alertas.
+- Corrección de rutas y enlaces internos para evitar redireccionamientos incorrectos.
+3. Diseño e interfaz (UI)
+- Traducción del mockup funcional a código web.
+- Ajustes de proporciones y jerarquías visuales según las 13 láminas de referencia.
+- Implementación de la paleta cromática original: turquesa, azul, lavanda y gris.
+- Integración de logotipo institucional e imágenes.
+- Incorporación de fondo audiovisual animado en formato MP4.
+- Diseño de tarjetas informativas, indicadores, formularios, filtros y botones.
+- Ajustes de CSS para mejorar la visualización en diferentes resoluciones.
+4. Gestión de datos y pacientes
+- Creación de una base de datos simulada mediante objetos y funciones JavaScript.
+- Generación de 128 pacientes ficticios, de los cuales 96 cuentan con seguimiento.
+- Centralización de la información para evitar inconsistencias entre pantallas.
+- Asociación de identificadores únicos a cada paciente.
+- Programación de búsqueda por nombre o código.
+- Implementación de filtros por estado, clasificación y establecimiento.
+- Vinculación de las fichas individuales con sus respectivos registros y dispositivos.
+5. Calendario interactivo
+- Programación de calendarios dinámicos mediante JavaScript.
+- Generación de registros diarios diferenciados para cada paciente.
+- Simulación de datos para los 365 días del año.
+- Identificación visual de días con mayor actividad mediante color naranja.
+- Generación de entre 5 y 7 crisis en días destacados.
+- Registro de entre 0 y 2 crisis en los días restantes.
+- Incorporación de horarios individuales para cada episodio.
+- Visualización de «Actividad durante el día» al seleccionar una fecha.
+- Navegación entre meses y actualización de información según el paciente seleccionado.
+- Generación estable de datos simulados para mantener la coherencia entre visitas.
+6. Visualización de datos
+- Desarrollo de gráficas de evolución mediante JavaScript.
+- Vinculación de las gráficas con los registros diarios del calendario.
+- Implementación de rangos de visualización de 10, 30 y 90 días.
+- Actualización de los gráficos según el paciente seleccionado.
+- Representación de la frecuencia de crisis mediante ejes y puntos de datos.
+- Vinculación entre puntos de las gráficas y registros específicos del calendario.
+7. Alertas y dispositivos
+- Simulación de estados de conexión de pulseras y dispositivos acompañantes.
+- Identificación de pacientes con dispositivos desconectados.
+- Desarrollo de listados de notificaciones y alertas.
+- Clasificación de alertas según prioridad.
+- Implementación de botones «Ver detalles» y «Marcar recibido».
+- Actualización demostrativa de estados y contadores de alertas.
+- Asociación de notificaciones con las fichas correspondientes.
+8. Pruebas y optimización
+- Revisión de errores de JavaScript en navegador.
+- Comprobación de enlaces y navegación entre vistas.
+- Pruebas funcionales de formularios, filtros, botones y pestañas.
+- Validación de coherencia entre registros diarios y gráficas.
+- Comprobación automatizada de 46.720 registros diarios ficticios correspondientes a 128 pacientes durante 2026.
+- Pruebas de visualización en escritorio y dispositivos móviles.
+- Reorganización final del código en un archivo HTML autónomo, con estilos, scripts y recursos integrados, para simplificar las pruebas y la publicación.
+9. Alcance del prototipo
+- Desarrollo frontend sin backend.
+- Datos ficticios generados localmente.
+- Sin conexión a bases de datos clínicas reales.
+- Sin autenticación institucional real.
+- Sin integración operativa con dispositivos físicos.
+- Plataforma desarrollada con fines de prototipado, demostración y validación de interfaces.
